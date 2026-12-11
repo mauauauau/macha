@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualizer — macha</title>
+  <meta name="theme-color" content="#FEFAE0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/visualizer.css">
+</head>
+<body class="page-visualizer">
+  <header id="site-nav"></header>
+
+  <main id="main" class="viz-shell">
+    <!-- DESKTOP A: TOP STYLE SELECTION BAR -->
+    <div class="viz-style-bar" aria-label="Style and room bar">
+      <div class="viz-room-pill-group" id="desk-room-pills" role="tablist" aria-label="Rooms"></div>
+
+      <div class="viz-style-carousel" aria-label="Interior styles">
+        <button type="button" class="viz-arrow" id="desk-style-prev" aria-label="Scroll styles left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="viz-style-track" id="desk-style-track"></div>
+        <button type="button" class="viz-arrow" id="desk-style-next" aria-label="Scroll styles right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- DESKTOP: SCROLLABLE 4-ROOM VISUALIZER STAGE -->
+    <div class="viz-rooms-stage" id="desk-rooms-stage"></div>
+
+    <!-- DESKTOP B: RIGHT PEEKING SIDEBAR (CATEGORIES) -->
+    <aside class="viz-sidebar" id="desk-sidebar" aria-label="Customization categories">
+      <div class="viz-sidebar-head">Customize</div>
+      <div class="viz-cat-list" id="desk-cat-list"></div>
+    </aside>
+
+    <!-- DESKTOP C: BOTTOM PEEKING CHOICES PANEL -->
+    <section class="viz-choices-dock" id="desk-choices-dock" aria-label="Customization choices">
+      <div class="viz-choices-handle">
+        <span class="viz-choices-title" id="desk-choices-title">Wallpaper</span>
+        <span class="viz-choices-hint" id="desk-choices-hint">Hover to expand · Click to preview</span>
+      </div>
+      <div class="viz-choices-row" id="desk-choices-row"></div>
+      <div class="viz-finish-row" id="desk-finish-row" aria-label="Color and material finishes"></div>
+    </section>
+
+    <!-- MOBILE A: TOP HALF STICKY ROOM VISUALIZATION -->
+    <section class="viz-mobile-stage" aria-label="Room preview">
+      <div class="viz-mobile-viewport" id="mob-viewport"></div>
+      <div class="viz-mobile-room-tabs" id="mob-room-tabs" role="tablist" aria-label="Rooms"></div>
+    </section>
+
+    <!-- MOBILE B-D: VERTICAL CONTROLS BELOW VISUALIZATION -->
+    <section class="viz-mobile-controls" aria-label="Room customization controls">
+      <div class="viz-mob-block">
+        <span class="viz-mob-label">1. Interior Style</span>
+        <div class="viz-mob-style-row">
+          <button type="button" class="viz-arrow" id="mob-style-prev" aria-label="Scroll styles left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="viz-style-track" id="mob-style-track"></div>
+          <button type="button" class="viz-arrow" id="mob-style-next" aria-label="Scroll styles right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="viz-mob-block">
+        <span class="viz-mob-label">2. Category</span>
+        <div class="viz-mob-cats" id="mob-cat-list"></div>
+      </div>
+
+      <div class="viz-mob-block">
+        <span class="viz-mob-label" id="mob-choices-title">3. Choices</span>
+        <div class="viz-mob-choices-row" id="mob-choices-row"></div>
+        <div class="viz-finish-row" id="mob-finish-row" aria-label="Color and material finishes"></div>
+      </div>
+    </section>
+
+    <!-- DESKTOP & MOBILE E: DOWN-ARROW NEXT ROOM BUTTON -->
+    <button type="button" class="viz-next-room" id="viz-next-room" aria-label="Go to next room">
+      <span id="viz-next-label">Next: Kitchen</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+
+    <!-- SAVE HOUSE DESIGN (AFTER 4TH ROOM: BATHROOM) -->
+    <section class="viz-save-band" id="viz-save-band" aria-labelledby="save-house-title">
+      <div class="viz-save-card">
+        <span class="eyebrow">All four rooms together</span>
+        <h2 id="save-house-title">Ready to save your house?</h2>
+        <p class="muted" id="save-house-desc">Your Living Room, Kitchen & Dining, Bedroom, and Bathroom will be saved together as one complete house design in your Collection.</p>
+        <div class="viz-save-summary" id="save-house-summary"></div>
+        <button type="button" class="btn btn-primary btn-lg" id="save-house-btn">Save House Design</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data/styles.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/render/room-renderer.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/visualizer.js"></script>
+</body>
+</html>

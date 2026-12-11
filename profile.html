@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile — macha</title>
+  <meta name="theme-color" content="#FEFAE0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-profile">
+  <header id="site-nav"></header>
+
+  <main id="main">
+    <section class="page-hero profile-hero" aria-labelledby="profile-title">
+      <div class="container profile-hero-row">
+        <span class="profile-avatar" id="profile-avatar" aria-hidden="true">M</span>
+        <div class="profile-hero-text">
+          <span class="eyebrow">Your account</span>
+          <h1 id="profile-title"><span id="profile-hero-name">Your profile</span></h1>
+          <p id="profile-hero-email"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container profile-layout">
+        <div class="profile-tabs" role="tablist" aria-label="Account sections">
+          <button type="button" class="profile-tab" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            Profile
+          </button>
+          <button type="button" class="profile-tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            Settings
+          </button>
+        </div>
+
+        <!-- PROFILE PANEL -->
+        <div class="profile-panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" tabindex="-1">
+          <div class="card profile-card">
+            <div class="profile-card-head">
+              <span class="profile-avatar profile-avatar-lg" id="profile-avatar-lg" aria-hidden="true">M</span>
+              <div>
+                <h2 class="profile-name" id="profile-name"> </h2>
+                <p class="muted profile-email" id="profile-email"> </p>
+              </div>
+            </div>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <span class="profile-stat-value" id="profile-houses">0</span>
+                <span class="profile-stat-label" id="profile-houses-label">saved houses</span>
+              </div>
+              <div class="profile-stat">
+                <span class="profile-stat-value profile-stat-date" id="profile-since">—</span>
+                <span class="profile-stat-label">member since</span>
+              </div>
+            </div>
+            <dl class="info-list profile-info">
+              <div><dt>Display name</dt><dd id="info-name"></dd></div>
+              <div><dt>Email</dt><dd id="info-email"></dd></div>
+              <div><dt>Account ID</dt><dd><code id="info-id"></code></dd></div>
+              <div><dt>Account type</dt><dd>Demo account (stored locally)</dd></div>
+            </dl>
+            <div class="profile-card-actions">
+              <a class="btn btn-primary" href="collection.html">View my collection</a>
+              <a class="btn btn-ghost" href="#settings">Edit settings</a>
+            </div>
+          </div>
+
+          <div class="card profile-card profile-preview-section">
+            <div class="profile-preview-head">
+              <h2 class="profile-name">Saved designs preview</h2>
+              <a class="link-arrow" href="collection.html">Open Collection</a>
+            </div>
+            <div class="profile-preview-grid" id="profile-preview-grid"></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS PANEL -->
+        <div class="profile-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" tabindex="-1" hidden>
+          <div class="settings-stack">
+            <!-- Display name -->
+            <form class="card settings-card" id="name-form" novalidate>
+              <div class="settings-card-head">
+                <h2>Display name</h2>
+                <p class="muted">This is how macha greets you.</p>
+              </div>
+              <div class="field">
+                <label for="set-name">Name</label>
+                <input class="input" type="text" id="set-name" autocomplete="name" maxlength="60" aria-describedby="set-name-error">
+                <div class="field-error" id="set-name-error"></div>
+              </div>
+              <div class="settings-actions"><button type="submit" class="btn btn-primary">Save name</button></div>
+            </form>
+
+            <!-- Password -->
+            <form class="card settings-card" id="pw-form" novalidate>
+              <div class="settings-card-head">
+                <h2>Change password</h2>
+                <p class="muted">Use at least 6 characters.</p>
+              </div>
+              <div class="field">
+                <label for="pw-current">Current password</label>
+                <div class="password-wrap">
+                  <input class="input" type="password" id="pw-current" autocomplete="current-password" aria-describedby="pw-current-error">
+                  <button type="button" class="password-toggle" data-target="pw-current"></button>
+                </div>
+                <div class="field-error" id="pw-current-error"></div>
+              </div>
+              <div class="settings-row">
+                <div class="field">
+                  <label for="pw-new">New password</label>
+                  <div class="password-wrap">
+                    <input class="input" type="password" id="pw-new" autocomplete="new-password" aria-describedby="pw-new-error">
+                    <button type="button" class="password-toggle" data-target="pw-new"></button>
+                  </div>
+                  <div class="field-error" id="pw-new-error"></div>
+                </div>
+                <div class="field">
+                  <label for="pw-confirm">Confirm new password</label>
+                  <div class="password-wrap">
+                    <input class="input" type="password" id="pw-confirm" autocomplete="new-password" aria-describedby="pw-confirm-error">
+                    <button type="button" class="password-toggle" data-target="pw-confirm"></button>
+                  </div>
+                  <div class="field-error" id="pw-confirm-error"></div>
+                </div>
+              </div>
+              <div class="settings-actions"><button type="submit" class="btn btn-primary">Update password</button></div>
+            </form>
+
+            <!-- Preferences -->
+            <div class="card settings-card" id="prefs-card">
+              <div class="settings-card-head">
+                <h2>Interface preferences</h2>
+                <p class="muted">Changes are saved automatically.</p>
+              </div>
+              <div class="field">
+                <label for="pref-theme">Theme surface</label>
+                <select class="select" id="pref-theme">
+                  <option value="ivory">Warm Ivory (Default)</option>
+                  <option value="sage">Soft Sage</option>
+                </select>
+                <span class="field-hint">Switch between Warm Ivory and Soft Sage studio surfaces.</span>
+              </div>
+              <div class="field">
+                <label for="pref-style">Default starting style</label>
+                <select class="select" id="pref-style"></select>
+                <span class="field-hint">The Visualizer opens in this style when you start a new house.</span>
+              </div>
+              <div class="pref-row">
+                <div>
+                  <label class="pref-title" for="pref-motion">Reduce motion</label>
+                  <p class="muted pref-desc">Minimize animations and transitions across macha.</p>
+                </div>
+                <span class="switch"><input type="checkbox" id="pref-motion" role="switch"><span class="switch-track" aria-hidden="true"></span></span>
+              </div>
+              <div class="pref-row">
+                <div>
+                  <label class="pref-title" for="pref-labels">Show option labels</label>
+                  <p class="muted pref-desc">Display names under each swatch in the Visualizer.</p>
+                </div>
+                <span class="switch"><input type="checkbox" id="pref-labels" role="switch"><span class="switch-track" aria-hidden="true"></span></span>
+              </div>
+            </div>
+
+            <!-- Session -->
+            <div class="card settings-card settings-logout">
+              <div class="settings-card-head">
+                <h2>Session</h2>
+                <p class="muted">Log out of macha on this browser. Your saved houses stay safe here.</p>
+              </div>
+              <div class="settings-actions"><button type="button" class="btn btn-danger" id="logout-btn">Log out</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">macha<span class="dot">.</span></div>
+          <p class="footer-tag">An interior design visualizer for dreamers, nesters and the endlessly curious.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="home.html">Home</a>
+          <a href="visualizer.html">Visualizer</a>
+          <a href="collection.html">Collection</a>
+          <a href="about.html">About</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> macha · ITMWD5M2 · USERDSGN LAB</span>
+        <span>Demo project — data is stored locally in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data/styles.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/render/room-renderer.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

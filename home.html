@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — macha</title>
+  <meta name="theme-color" content="#FEFAE0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-home">
+  <header id="site-nav"></header>
+
+  <main id="main">
+    <!-- (A) WELCOME -->
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="container welcome-grid">
+        <div class="welcome-copy">
+          <span class="eyebrow" id="welcome-greeting">Good day</span>
+          <h1 id="welcome-title">Welcome, <em id="welcome-name">Abcde</em>!</h1>
+          <p class="lead">Your personal design studio is ready. Explore interior styles, browse curated room inspiration, or customize all four rooms of your house in the Visualizer.</p>
+          <div class="welcome-actions">
+            <a class="btn btn-primary btn-lg" href="visualizer.html">Open the Visualizer</a>
+            <a class="btn btn-ghost btn-lg" href="collection.html">My Collection</a>
+          </div>
+        </div>
+        <div class="welcome-stats" aria-label="Your stats">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-houses">0</span>
+            <span class="stat-label" id="stat-houses-label">saved houses</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">10</span>
+            <span class="stat-label">styles to explore</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">4</span>
+            <span class="stat-label">rooms per house</span>
+          </div>
+          <div class="stat-card stat-card-accent" id="stat-latest">
+            <span class="stat-label">Latest design</span>
+            <span class="stat-latest-name" id="stat-latest-name">Nothing saved yet</span>
+            <a class="link-arrow" id="stat-latest-link" href="visualizer.html">Start your first house</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (B) DISCOVER STYLES -->
+    <section class="section" id="styles" aria-labelledby="styles-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Interior style selection</span>
+          <h2 id="styles-title">Ten moods, one home that’s yours</h2>
+          <p>Start designing with Modern, Contemporary, or Scandinavian. Create 20 house designs to unlock all ten interior styles.</p>
+        </div>
+        <div class="unlock-progress" id="unlock-progress">
+          <div class="unlock-progress-head">
+            <span class="unlock-progress-title" id="unlock-progress-title">Create 20 house designs to unlock all interior styles.</span>
+            <span class="unlock-progress-count" id="unlock-progress-count">0 / 20</span>
+          </div>
+          <div class="unlock-bar" role="progressbar" id="unlock-bar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+            <div class="unlock-bar-fill" id="unlock-bar-fill"></div>
+          </div>
+          <p class="unlock-progress-note" id="unlock-progress-note">3 starter styles unlocked · 7 styles locked</p>
+        </div>
+        <div class="style-grid" id="style-grid"></div>
+      </div>
+    </section>
+
+    <!-- (C) DESIGN INSPIRATION -->
+    <section class="section section-alt" id="inspiration" aria-labelledby="insp-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Browse for inspiration</span>
+          <h2 id="insp-title">Rooms across unlocked styles</h2>
+          <p>Explore realistic room inspirations and sample layouts across living rooms, kitchens, bedrooms, and bathrooms before designing your own.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter inspiration">
+          <div class="filter-row" id="filter-style" role="group" aria-labelledby="filter-style-label">
+            <span class="filter-label" id="filter-style-label">Style</span>
+          </div>
+          <div class="filter-row" id="filter-room" role="group" aria-labelledby="filter-room-label">
+            <span class="filter-label" id="filter-room-label">Room</span>
+          </div>
+        </div>
+        <p class="insp-count muted" id="insp-count" aria-live="polite"></p>
+        <div class="insp-grid" id="insp-grid"></div>
+      </div>
+    </section>
+
+    <!-- (D) START DESIGNING CTA -->
+    <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <span class="eyebrow">Ready when you are</span>
+            <h2 id="cta-title">Turn inspiration into your own house.</h2>
+            <p>Choose a style for each room, layer in wallpapers, floors and furniture, then save the whole house to your collection.</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="visualizer.html">Start Designing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">macha<span class="dot">.</span></div>
+          <p class="footer-tag">An interior design visualizer for dreamers, nesters and the endlessly curious.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="home.html">Home</a>
+          <a href="visualizer.html">Visualizer</a>
+          <a href="collection.html">Collection</a>
+          <a href="about.html">About</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> macha · ITMWD5M2 · USERDSGN LAB</span>
+        <span>Demo project — data is stored locally in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data/styles.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/render/room-renderer.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

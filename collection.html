@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Collection — macha</title>
+  <meta name="theme-color" content="#FEFAE0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-collection">
+  <header id="site-nav"></header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="collection-title">
+      <div class="container page-hero-row">
+        <div>
+          <span class="eyebrow">Your collection</span>
+          <h1 id="collection-title">Houses you've imagined</h1>
+          <p id="collection-sub">Every house you save lives here. Revisit, rename or keep refining them anytime.</p>
+        </div>
+        <div class="collection-count" id="collection-count" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="house-grid" id="house-grid"></div>
+
+        <div class="collection-more">
+          <p class="serif italic collection-more-text">Feeling inspired?</p>
+          <div class="collection-more-actions">
+            <a class="btn btn-primary btn-lg" href="visualizer.html">Design More</a>
+            <a class="btn btn-secondary btn-lg" href="home.html">Explore More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">macha<span class="dot">.</span></div>
+          <p class="footer-tag">An interior design visualizer for dreamers, nesters and the endlessly curious.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="home.html">Home</a>
+          <a href="visualizer.html">Visualizer</a>
+          <a href="collection.html">Collection</a>
+          <a href="about.html">About</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> macha · ITMWD5M2 · USERDSGN LAB</span>
+        <span>Demo project — data is stored locally in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data/styles.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/render/room-renderer.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/collection.js"></script>
+</body>
+</html>

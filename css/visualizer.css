@@ -1,0 +1,637 @@
+/* ==========================================================================
+   macha — Visualizer page (visualizer.html)
+   Desktop: Full-screen immersive stage, Top style bar, Right peeking
+            category sidebar (slides out on hover), Bottom peeking choices
+            panel (slides up on hover), Bottom-right next-room button,
+            scrollable through all 4 rooms + Save House Design at end.
+   Mobile:  Top-half room visualization, then vertically stacked:
+            Style selection (scrollable + arrows) -> Categories -> Choices ->
+            Down-arrow next-room -> Save House Design after Bathroom.
+   ========================================================================== */
+
+body.page-visualizer {
+  background: var(--c-cream);
+  overflow-x: hidden;
+}
+
+.viz-shell {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top Style Bar (Desktop & Mobile) ---------- */
+.viz-style-bar {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 40;
+  background: rgba(254, 250, 224, .92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--c-line);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.viz-room-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.viz-room-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--c-line);
+  background: var(--c-white);
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--c-ink-soft);
+  transition: all var(--t);
+  white-space: nowrap;
+}
+.viz-room-pill:hover {
+  border-color: var(--c-sage-dark);
+  color: var(--c-ink);
+}
+.viz-room-pill.is-active {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-cream);
+}
+
+.viz-style-carousel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+}
+.viz-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--c-line);
+  background: var(--c-white);
+  color: var(--c-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background var(--t), transform var(--t), border-color var(--t);
+}
+.viz-arrow:hover {
+  background: var(--c-pistachio);
+  border-color: var(--c-sage-dark);
+}
+.viz-arrow svg { width: 16px; height: 16px; }
+
+.viz-style-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  padding: 2px 4px;
+  max-width: 100%;
+}
+.viz-style-track::-webkit-scrollbar { display: none; }
+
+.style-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c-line);
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-size: .88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--t);
+}
+.style-pill:hover:not(:disabled) {
+  border-color: var(--c-caramel);
+  transform: translateY(-1px);
+}
+.style-pill.is-active {
+  background: var(--c-sage);
+  border-color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+}
+.style-pill.is-locked {
+  opacity: .56;
+  cursor: not-allowed;
+  background: var(--c-cream);
+  border-style: dashed;
+}
+.style-pill-dots {
+  display: inline-flex;
+  align-items: center;
+}
+.style-pill-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 58, 48, .2);
+  margin-left: -4px;
+}
+.style-pill-dots span:first-child { margin-left: 0; }
+.style-pill-lock {
+  width: 14px;
+  height: 14px;
+  color: var(--c-ink-soft);
+}
+
+/* ---------- Scrollable 4-Room Canvas (Desktop) ---------- */
+.viz-rooms-stage {
+  position: relative;
+}
+.viz-room-section {
+  position: relative;
+  height: calc(100vh - var(--nav-h) - 58px);
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 74px 60px 24px;
+  overflow: hidden;
+  background: #eae7dc;
+  border-bottom: 1px solid var(--c-line);
+}
+.viz-room-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 1360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--c-pistachio);
+}
+.viz-room-render,
+.viz-room-canvas .render-wrap {
+  width: 100%;
+  height: 100%;
+}
+.viz-room-canvas svg {
+  transition: opacity .25s var(--ease);
+}
+
+.viz-room-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(254, 250, 224, .92);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--c-line);
+  box-shadow: var(--shadow-sm);
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+.viz-room-badge-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--c-caramel-dark);
+}
+
+/* ---------- Desktop Floating Right Sidebar (Peeking -> Slides out on hover) ---------- */
+.viz-sidebar {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(calc(100% - 62px));
+  z-index: 45;
+  width: 224px;
+  background: rgba(254, 250, 224, .96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--c-line);
+  border-right: 0;
+  border-radius: 18px 0 0 18px;
+  box-shadow: var(--shadow-lg);
+  padding: 12px 10px;
+  transition: transform .32s var(--ease);
+}
+.viz-sidebar:hover,
+.viz-sidebar:focus-within,
+.viz-sidebar.is-expanded {
+  transform: translateY(-50%) translateX(0);
+}
+.viz-sidebar-head {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+  padding: 4px 10px 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .2s var(--ease);
+}
+.viz-sidebar:hover .viz-sidebar-head,
+.viz-sidebar:focus-within .viz-sidebar-head,
+.viz-sidebar.is-expanded .viz-sidebar-head {
+  opacity: 1;
+}
+.viz-cat-list {
+  display: grid;
+  gap: 6px;
+}
+.viz-cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--c-ink-soft);
+  font-size: .9rem;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  transition: background var(--t), color var(--t), border-color var(--t);
+}
+.viz-cat-btn:hover {
+  background: var(--c-pistachio);
+  color: var(--c-ink);
+}
+.viz-cat-btn.is-active {
+  background: var(--c-sage);
+  color: var(--c-ink);
+  border-color: rgba(59, 58, 48, .16);
+}
+.viz-cat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--c-ink);
+}
+.viz-cat-btn.is-active .viz-cat-icon {
+  background: var(--c-caramel);
+  color: #fff;
+  border-color: var(--c-caramel);
+}
+.viz-cat-icon svg { width: 18px; height: 18px; }
+
+/* ---------- Desktop Floating Bottom Choices Panel (Peeking -> Slides up on hover) ---------- */
+.viz-choices-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) translateY(calc(100% - 44px));
+  z-index: 44;
+  width: min(860px, calc(100vw - 220px));
+  background: rgba(254, 250, 224, .96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--c-line);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: var(--shadow-lg);
+  padding: 10px 18px 16px;
+  transition: transform .32s var(--ease), opacity .25s var(--ease);
+}
+.viz-shell.is-at-save .viz-choices-dock,
+.viz-shell.is-at-save .viz-sidebar,
+.viz-shell.is-at-save .viz-next-room {
+  opacity: 0;
+  pointer-events: none;
+}
+.viz-choices-dock:hover,
+.viz-choices-dock:focus-within,
+.viz-choices-dock.is-expanded {
+  transform: translateX(-50%) translateY(0);
+}
+.viz-choices-handle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+.viz-choices-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+.viz-choices-hint {
+  font-size: .78rem;
+  color: var(--c-ink-soft);
+}
+.viz-choices-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+}
+.viz-choice-card {
+  flex: 0 0 132px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 12px;
+  border: 2px solid var(--c-line);
+  background: var(--c-white);
+  text-align: left;
+  transition: border-color var(--t), transform var(--t), box-shadow var(--t);
+}
+.viz-choice-card:hover {
+  border-color: var(--c-caramel);
+  transform: translateY(-2px);
+}
+.viz-choice-card.is-selected {
+  border-color: var(--c-caramel-dark);
+  background: var(--c-sand);
+  box-shadow: var(--shadow-sm);
+}
+.viz-choice-thumb {
+  width: 100%;
+  aspect-ratio: 120 / 84;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  background: var(--c-pistachio);
+}
+.viz-choice-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.viz-choice-name {
+  margin-top: 6px;
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--c-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hide-option-labels .viz-choice-name {
+  display: none;
+}
+
+/* ---------- Color & Material Finish Swatches ---------- */
+.viz-finish-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--c-line);
+}
+.viz-finish-row:empty {
+  display: none;
+}
+.finish-label {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+  margin-right: 4px;
+}
+.finish-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c-line);
+  background: var(--c-white);
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--c-ink);
+  transition: border-color var(--t), transform var(--t), background var(--t);
+}
+.finish-swatch:hover {
+  border-color: var(--c-caramel);
+  transform: translateY(-1px);
+}
+.finish-swatch.is-selected {
+  border-color: var(--c-ink);
+  background: var(--c-sage);
+}
+.finish-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 58, 48, .22);
+  flex-shrink: 0;
+}
+
+/* ---------- Next Room Down-Arrow Button (Bottom-Right) ---------- */
+.viz-next-room {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 46;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c-ink);
+  background: var(--c-caramel);
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  transition: background var(--t), transform var(--t);
+}
+.viz-next-room:hover {
+  background: var(--c-caramel-dark);
+  transform: translateY(-2px);
+}
+.viz-next-room svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Save House Section (End of 4th Room: Bathroom) ---------- */
+.viz-save-band {
+  background: var(--c-pistachio);
+  border-top: 1px solid var(--c-line);
+  padding: 72px 24px 120px;
+  text-align: center;
+}
+.viz-save-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+.viz-save-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 26px;
+}
+
+/* ---------- Mobile Elements hidden on desktop ---------- */
+.viz-mobile-stage,
+.viz-mobile-controls {
+  display: none;
+}
+
+/* ==========================================================================
+   MOBILE LAYOUT (< 900px)
+   Top half: Active room visualization (sticky)
+   Below: Style Selection -> Categories -> Choices -> Next Room & Save House
+   ========================================================================== */
+@media (max-width: 899.98px) {
+  .viz-style-bar,
+  .viz-rooms-stage,
+  .viz-sidebar,
+  .viz-choices-dock {
+    display: none;
+  }
+
+  .viz-mobile-stage {
+    display: block;
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 35;
+    background: var(--c-cream);
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .viz-mobile-viewport {
+    position: relative;
+    width: 100%;
+    height: 38vh;
+    min-height: 220px;
+    max-height: 340px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    background: var(--c-pistachio);
+  }
+  .viz-mobile-viewport .render-wrap {
+    width: 100%;
+    height: 100%;
+  }
+  .viz-mobile-room-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 2px 2px;
+    scrollbar-width: none;
+  }
+  .viz-mobile-room-tabs::-webkit-scrollbar { display: none; }
+
+  .viz-mobile-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 14px 16px;
+  }
+  .viz-mob-block {
+    min-width: 0;
+    background: var(--c-white);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .viz-mob-label {
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--c-caramel-dark);
+    margin: 0 0 10px;
+    display: block;
+  }
+  .viz-mob-style-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .viz-mob-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .viz-mob-cat-btn {
+    flex: 0 1 auto;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--c-line);
+    background: var(--c-cream);
+    color: var(--c-ink-soft);
+    font-size: .86rem;
+    font-weight: 500;
+    transition: all var(--t);
+  }
+  .viz-mob-cat-btn.is-active {
+    background: var(--c-sage);
+    border-color: var(--c-ink);
+    color: var(--c-ink);
+  }
+
+  .viz-mob-choices-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .viz-mob-choices-row .viz-choice-card {
+    flex: 0 0 118px;
+  }
+
+  .viz-next-room {
+    position: static;
+    z-index: 10;
+    align-self: flex-end;
+    margin: 0 14px 18px auto;
+    height: 46px;
+    padding: 0 18px;
+    font-size: .86rem;
+  }
+
+  .viz-save-band {
+    padding: 20px 14px 56px;
+  }
+  .viz-save-card {
+    padding: 26px 18px;
+  }
+}
